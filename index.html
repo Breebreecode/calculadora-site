@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora Rosa da Bree 💖</title>
+    <style>
+        body {
+            background-color: #ffb6c1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        .calculadora {
+            background: #ffc0cb;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 100%;
+            height: 50px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: none;
+            padding-right: 10px;
+        }
+
+        button {
+            width: 60px;
+            height: 60px;
+            margin: 5px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            background-color: #ff69b4;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff1493;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculadora">
+    <input type="text" id="tela" readonly>
+
+    <div>
+        <button onclick="adicionar('7')">7</button>
+        <button onclick="adicionar('8')">8</button>
+        <button onclick="adicionar('9')">9</button>
+        <button onclick="adicionar('/')">÷</button>
+    </div>
+
+    <div>
+        <button onclick="adicionar('4')">4</button>
+        <button onclick="adicionar('5')">5</button>
+        <button onclick="adicionar('6')">6</button>
+        <button onclick="adicionar('*')">×</button>
+    </div>
+
+    <div>
+        <button onclick="adicionar('1')">1</button>
+        <button onclick="adicionar('2')">2</button>
+        <button onclick="adicionar('3')">3</button>
+        <button onclick="adicionar('-')">-</button>
+    </div>
+
+    <div>
+        <button onclick="adicionar('0')">0</button>
+        <button onclick="limpar()">C</button>
+        <button onclick="calcular()">=</button>
+        <button onclick="adicionar('+')">+</button>
+    </div>
+</div>
+
+<script>
+    function adicionar(valor) {
+        document.getElementById("tela").value += valor;
+    }
+
+    function limpar() {
+        document.getElementById("tela").value = "";
+    }
+
+    function calcular() {
+        try {
+            let resultado = eval(document.getElementById("tela").value);
+            document.getElementById("tela").value = resultado;
+        } catch {
+            document.getElementById("tela").value = "Erro";
+        }
+    }
+</script>
+
+</body>
+</html>
